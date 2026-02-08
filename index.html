@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For My Shivi ❤️</title>
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+<style>
+  :root { --primary: #ff4d6d; --bg: #fff0f3; }
+  body { 
+    font-family: 'Poppins', sans-serif; background: var(--bg); 
+    display: flex; justify-content: center; align-items: center; 
+    height: 100vh; margin: 0; overflow: hidden; 
+  }
+  .card { 
+    background: white; padding: 30px; border-radius: 20px; 
+    box-shadow: 0 15px 35px rgba(255, 77, 109, 0.2); 
+    width: 320px; text-align: center; border: 3px solid var(--primary);
+    position: relative;
+  }
+  .step { display: none; animation: fadeIn 0.5s ease-in-out; }
+  .step.active { display: block; }
+  
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+  img { width: 100%; border-radius: 15px; margin-bottom: 15px; }
+  h2 { color: var(--primary); font-size: 22px; margin-bottom: 10px; }
+  p { color: #555; line-height: 1.5; font-size: 15px; }
+  
+  .btn-group { margin-top: 20px; display: flex; justify-content: center; gap: 10px; position: relative; height: 50px; }
+  button { 
+    padding: 12px 25px; border-radius: 50px; border: none; 
+    font-weight: bold; cursor: pointer; transition: 0.3s; 
+  }
+  .next-btn { background: var(--primary); color: white; width: 100%; }
+  .yes-btn { background: #2ecc71; color: white; position: absolute; left: 10px; width: 120px; }
+  .no-btn { background: #ccc; color: #666; position: absolute; right: 10px; width: 120px; }
+</style>
+</head>
+<body>
+
+<div class="card">
+  <div class="step active" id="step1">
+    <img src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExOHpueXpsYm9mY3R3eXNxcW0xa3E0Z3B6bm93Z3R3eXNxcW0xa3E0ZyZlcD12MV9naWZzX3NlYXJjaCZjdD1n/c76IJLufpNwSULPk2m/giphy.gif">
+    <h2>Hi Shivi! ❤️</h2>
+    <p>Aaj Valentine's Day hai, aur mere paas tumhare liye kuch special hai...</p>
+    <button class="next-btn" onclick="nextStep(2)">Kya hai? Dikhao! ✨</button>
+  </div>
+
+  <div class="step" id="step2">
+    <img src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExbm56am56am56am56am56am56am56am56am56am56am56ZSZlcD12MV9naWZzX3NlYXJjaCZjdD1n/KztT2c4u8mYYUiMKdJ/giphy.gif">
+    <h2>Why I Love You...</h2>
+    <p>1. Tumhari smile ✨<br>2. Tumhara gussa (thoda sa) 😤<br>3. Tumhara pagalpan 🤪</p>
+    <button class="next-btn" onclick="nextStep(3)">Acha ji? Aur? 😍</button>
+  </div>
+
+  <div class="step" id="step3">
+    <img src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExaXZpZ3cydm9mMHRtdm12dmM3cTRjb3hqNDhlemF2MnRmbzhpY3YwdiZlcD12MV9naWZzX3NlYXJjaCZjdD1n/1JmGiBtqTuehfYxuy9/giphy.gif">
+    <h2>Final Sawal...</h2>
+    <p>Suno Shivi, kya tum meri Valentine banogi? (Mana mat karna!)</p>
+    <div class="btn-group">
+      <button class="yes-btn" onclick="celebrate()">Haan Ji! ❤️</button>
+      <button class="no-btn" id="noBtn">Nahi ❌</button>
+    </div>
+  </div>
+
+  <div class="step" id="step4">
+    <img src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExM3VxdXFqZ3R3eXNxcW0xa3E0Z3B6bm93Z3R3eXNxcW0xa3E0ZyZlcD12MV9naWZzX3NlYXJjaCZjdD1n/l4pTdcifPKUYMDRLO/giphy.gif">
+    <h2>Yayyy! I Love You! ❤️</h2>
+    <p>Happy Valentine's Day Shivi! <br> Ab jaldi se ready ho jao, party pe chalte hain! 🥂</p>
+  </div>
+</div>
+
+<script>
+  function nextStep(stepNumber) {
+    document.querySelectorAll('.step').forEach(step => step.classList.remove('active'));
+    document.getElementById('step' + stepNumber).classList.add('active');
+  }
+
+  const noBtn = document.getElementById('noBtn');
+  
+  const moveButton = () => {
+    const maxX = window.innerWidth - 120;
+    const maxY = window.innerHeight - 50;
+    const randomX = Math.random() * maxX;
+    const randomY = Math.random() * maxY;
+    
+    noBtn.style.position = 'fixed';
+    noBtn.style.left = randomX + 'px';
+    noBtn.style.top = randomY + 'px';
+  };
+
+  noBtn.addEventListener('mouseover', moveButton);
+  noBtn.addEventListener('touchstart', (e) => { e.preventDefault(); moveButton(); });
+
+  function celebrate() {
+    nextStep(4);
+    // Confetti effect!
+    var duration = 5 * 1000;
+    var animationEnd = Date.now() + duration;
+    var defaults = { startVelocity: 30, spread: 360, ticks: 60, zIndex: 0 };
+
+    function randomInRange(min, max) {
+      return Math.random() * (max - min) + min;
+    }
+
+    var interval = setInterval(function() {
+      var timeLeft = animationEnd - Date.now();
+      if (timeLeft <= 0) return clearInterval(interval);
+      var particleCount = 50 * (timeLeft / duration);
+      confetti(Object.assign({}, defaults, { particleCount, origin: { x: randomInRange(0.1, 0.3), y: Math.random() - 0.2 } }));
+      confetti(Object.assign({}, defaults, { particleCount, origin: { x: randomInRange(0.7, 0.9), y: Math.random() - 0.2 } }));
+    }, 250);
+  }
+</script>
+
+</body>
+</html>
